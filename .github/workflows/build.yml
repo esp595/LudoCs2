@@ -10,9 +10,8 @@ jobs:
       - name: Install ESP32 & M5Unified
         run: |
           arduino-cli config init
-                    arduino-cli config add board_manager.additional_urls https://github.io
-          arduino-cli core update-index
-          arduino-cli core install esp32:esp32
+          arduino-cli core update-index --additional-urls https://githubusercontent.com
+          arduino-cli core install esp32:esp32 --additional-urls https://githubusercontent.com
           arduino-cli lib install "M5Unified"
       - name: Compile Firmware
         run: |
